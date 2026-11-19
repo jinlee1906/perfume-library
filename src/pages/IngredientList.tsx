@@ -84,10 +84,10 @@ export default function IngredientList() {
             Raw <em>materials</em>
           </h1>
         </div>
-        <p className="lede">
-          {shelf.owned} materials on Jin's shelf and {shelf.wished} on the wishlist, with prices, IFRA limits and
-          what published formulas do with each one.
-        </p>
+        <ul className="notes notes-lede">
+          <li>{shelf.owned} on the shelf, {shelf.wished} on the wishlist</li>
+          <li>Prices, IFRA limits, use in published formulas</li>
+        </ul>
       </header>
       <div className="controls">
         <label className="control control-search">

@@ -110,8 +110,7 @@ function Pairings({ inFormula, addButton }: { inFormula: Ingredient[]; addButton
   return (
     <>
       <p className="muted small picker-note">
-        Ingredients perfumers most often use with what's in this formula, learned from published formulas. A starting
-        point, not a rule.
+        Most often used with this formula's ingredients in published formulas. A starting point, not a rule.
       </p>
       <ul className="picker-list">
         {suggestions.map(({ ingredient: i, reasons, basis }, n) => (

@@ -83,10 +83,9 @@ export default function FormulaEditor() {
           {formula.concentrationPercent !== null && !(formula.concentrationPercent > 0 && formula.concentrationPercent <= 100) && (
             <p className="bad small" role="alert">Enter a percentage between 0 and 100.</p>
           )}
-          <p className="muted small">
-            Used for the IFRA check: each ingredient's share of this formula × this concentration is compared with its
-            Category 4 (fine fragrance) limit.
-          </p>
+          <ul className="notes">
+            <li>For the IFRA check: share of formula × concentration vs. Category 4 (fine fragrance) limit</li>
+          </ul>
         </div>
 
         {stats.overLimit > 0 && (
@@ -99,7 +98,7 @@ export default function FormulaEditor() {
         )}
 
         {formula.lines.length === 0 ? (
-          <p className="empty">No ingredients yet. Add some from the ingredient list.</p>
+          <p className="empty">No ingredients yet: add some from the list.</p>
         ) : (
           <table className="formula-table">
             <thead>
@@ -161,11 +160,11 @@ export default function FormulaEditor() {
           </table>
         )}
 
-        <p className="muted small">
-          The IFRA check looks at each ingredient on its own. If a restricted material comes from several ingredients
-          (for example citral from both lemon oil and pure citral), those amounts add up, and this check doesn't add
-          them. Use it as a first pass, not a compliance certificate.
-        </p>
+        <ul className="notes">
+          <li>IFRA check: each ingredient on its own</li>
+          <li>Doesn't add up a restricted material from several sources (e.g. citral in lemon oil + pure citral)</li>
+          <li>A first pass, not a compliance certificate</li>
+        </ul>
 
         <label className="control">
           <span>Notes</span>

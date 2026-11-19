@@ -59,18 +59,21 @@ export default function Formulary() {
             Published <em>formulas</em>
           </h1>
         </div>
-        <p className="lede">
-          {publishedFormulas.length} formulas and accords from{" "}
-          {formulary.sources.map((s, n) => (
-            <span key={s.source}>
-              {n > 0 && ", "}
-              <a href={s.url} target="_blank" rel="noreferrer">
-                {s.source}
-              </a>
-            </span>
-          ))}
-          , linked to Jin's library. Each one shows how many of its materials Jin already has.
-        </p>
+        <ul className="notes notes-lede">
+          <li>{publishedFormulas.length} formulas and accords</li>
+          <li>
+            From{" "}
+            {formulary.sources.map((s, n) => (
+              <span key={s.source}>
+                {n > 0 && ", "}
+                <a href={s.url} target="_blank" rel="noreferrer">
+                  {s.source}
+                </a>
+              </span>
+            ))}
+          </li>
+          <li>Linked to Jin's library, with materials on hand counted</li>
+        </ul>
       </header>
 
       <div className="controls">
@@ -152,15 +155,11 @@ export function Caveats() {
     <aside className="caveats">
       <p className="eyebrow">Before making one</p>
       <ul>
-        <li>
-          These are published as guides, used at the maker's own risk, and haven't been checked for IFRA compliance. Use Jin's
-          formula builder to check the limits.
-        </li>
-        <li>
-          Some historic formulas use materials that are now banned or restricted, for example musk ambrette (prohibited by
-          IFRA), or Lyral and Lilial (no longer allowed in EU cosmetics).
-        </li>
-        <li>Amounts are copied exactly as published. ≈ marks a material Jin has in another grade, dilution or trade name.</li>
+        <li>Guides only, at the maker's own risk</li>
+        <li>Not checked for IFRA compliance: check limits in Jin's formula builder</li>
+        <li>Some older formulas use banned or restricted materials (musk ambrette: IFRA-prohibited; Lyral, Lilial: no longer allowed in EU cosmetics)</li>
+        <li>Amounts exactly as published</li>
+        <li>≈ = same material in another grade, dilution or trade name</li>
       </ul>
     </aside>
   );

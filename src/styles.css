@@ -2571,3 +2571,45 @@ button:disabled {
     transition: none !important;
   }
 }
+
+/* Short notes in fragments, one per line. */
+.notes {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.notes li {
+  position: relative;
+  padding-left: 1.6em;
+}
+
+.notes li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.notes-lede {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+}
+
+.band-head .notes {
+  margin: 0;
+}
+
+.caveats ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.caveats li::before {
+  content: "— ";
+  color: var(--accent);
+}

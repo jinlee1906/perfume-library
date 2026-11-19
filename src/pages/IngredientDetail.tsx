@@ -34,7 +34,7 @@ export default function IngredientDetail() {
       <div className="page">
         {backLink}
         <h1>Ingredient not found</h1>
-        <p>There's no ingredient at this address. It may have been renamed in the spreadsheet.</p>
+        <p>Nothing at this address: maybe renamed in the spreadsheet.</p>
       </div>
     );
   }
@@ -134,9 +134,10 @@ export default function IngredientDetail() {
 
       <section>
         <h2>IFRA and use</h2>
-        <p className="muted small">
-          IFRA limits are for Category 4 (fine fragrance). Average use is shown exactly as written in Jin's spreadsheet.
-        </p>
+        <ul className="notes">
+          <li>IFRA limits: Category 4 (fine fragrance)</li>
+          <li>Average use: as written in Jin's spreadsheet</li>
+        </ul>
         <dl className="fields">
           <Field label={columnLabel("ifraRestriction", "IFRA restriction")}>
             {i.ifraRestriction && (
@@ -352,14 +353,17 @@ function CharacterSection({ ingredient: i }: { ingredient: Ingredient }) {
         </p>
       )}
       {!hasFormulaRole && supplierRole && (
-        <p className="muted small">
-          No published formula in the formulary uses it yet. Going by {possessive(p.source)} average use, it would usually be a{" "}
-          <strong>{supplierRole.role}</strong> material ({supplierRole.meaning}).
-        </p>
+        <ul className="notes">
+          <li>Not in any published formula yet</li>
+          <li>
+            By {possessive(p.source)} average use: <strong>{supplierRole.role}</strong> ({supplierRole.meaning})
+          </li>
+        </ul>
       )}
-      <p className="muted small">
-        Supplier figures are for the perfume concentrate and are guidance, not limits; IFRA limits still apply.
-      </p>
+      <ul className="notes">
+        <li>Supplier figures: perfume concentrate, guidance only</li>
+        <li>IFRA limits still apply</li>
+      </ul>
     </section>
   );
 }
@@ -385,7 +389,7 @@ function UsageSection({ ingredient: i }: { ingredient: Ingredient }) {
     <section>
       <h2>Usage in published formulas</h2>
       {!insight ? (
-        <p className="muted">None of the {learned.learnedFrom} published formulas in the formulary use this ingredient yet.</p>
+        <p className="muted">Not in any of the {learned.learnedFrom} published formulas yet.</p>
       ) : (
         <>
           <div className="stat-row">
@@ -409,21 +413,22 @@ function UsageSection({ ingredient: i }: { ingredient: Ingredient }) {
           {insight.neatPercent ? (
             <>
               <UsageRange {...insight.neatPercent} />
-              <p className="muted small">
-                Share of the perfume concentrate (before dilution in alcohol), as pure material, across{" "}
-                {insight.perfumeCount} perfume{insight.perfumeCount === 1 ? "" : "s"}. This is what published formulas do,
-                not a recommended amount.
+              <ul className="notes">
+                <li>
+                  % of the concentrate (before alcohol), as pure material, across {insight.perfumeCount} perfume
+                  {insight.perfumeCount === 1 ? "" : "s"}
+                </li>
+                <li>What published formulas do, not a recommended amount</li>
                 {limit !== null && limit !== Infinity && (
-                  <>
-                    {" "}
-                    Jin's IFRA limit is {formatLimit(limit)}% of the finished product: in an EdP at 20% that allows up to{" "}
-                    {formatLimit(Math.min(100, limit * 5))}% of the concentrate.
-                  </>
+                  <li>
+                    IFRA limit {formatLimit(limit)}% of finished product → max {formatLimit(Math.min(100, limit * 5))}% of the
+                    concentrate in a 20% EdP
+                  </li>
                 )}
-              </p>
+              </ul>
             </>
           ) : (
-            <p className="muted small">Only used in accords so far, so there's no typical share of a full perfume yet.</p>
+            <p className="muted small">Only in accords so far: no typical share of a full perfume yet.</p>
           )}
         </>
       )}
@@ -441,10 +446,10 @@ function PairingsSection({ ingredient }: { ingredient: Ingredient }) {
   return (
     <section>
       <h2>Pairs well with</h2>
-      {suggestions.length === 0 && <p className="muted">No suggestions yet: no published formula uses it, and it has no odor family.</p>}
+      {suggestions.length === 0 && <p className="muted">No suggestions yet: not in any published formula, no odor family.</p>}
       {evidence.length > 0 && (
         <>
-          <p className="muted small">Ingredients in Jin's library that perfumers most often use with it, from the published formulas.</p>
+          <p className="muted small">Most often used with it in published formulas</p>
           <ul className="pair-list">
             {evidence.map(({ ingredient: p, sameMaterial, score, reasons }) => (
               <li key={p.id}>
@@ -482,7 +487,7 @@ function PairingsSection({ ingredient }: { ingredient: Ingredient }) {
       {evidence.length < 6 && families.length > 0 && (
         <>
           <p className="muted small">
-            {evidence.length ? "More ideas" : "No published formula uses it yet, so these"} by odor family (general guidance):
+            {evidence.length ? "More ideas" : "Not in a published formula yet"}: by odor family (general guidance)
           </p>
           <ul className="pairing-list">
             {families.slice(0, 8 - Math.min(evidence.length, 6)).map(({ ingredient: p, reasons }) => (
@@ -518,7 +523,7 @@ function FormulasSection({ ingredient: i }: { ingredient: Ingredient }) {
           Open in the formulary →
         </Link>
       </div>
-      <p className="muted small">Accords first, then the formulas that use the most of it.</p>
+      <p className="muted small">Accords first, then by amount used</p>
       <div className="card-grid card-grid-tight">
         {shown.map((f) => (
           <FormulaCard key={f.id} formula={f} share={shareIn(f, i.id)} />

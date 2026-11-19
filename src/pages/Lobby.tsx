@@ -85,10 +85,10 @@ export default function Lobby() {
       <section className="scent-map" aria-labelledby="scent-map-title">
         <header className="band-head">
           <h2 id="scent-map-title">The library by scent</h2>
-          <p className="muted">
-            All {ingredients.length} rows of the spreadsheet, by odor family. Each scent group has a color, and the color
-            follows its materials through the site.
-          </p>
+          <ul className="notes">
+            <li>{ingredients.length} rows, by odor family</li>
+            <li>One color per scent group, used site-wide</li>
+          </ul>
         </header>
         {scentGroups.map((group) => (
           <div className="scent-row" key={group.id} data-group={group.id}>
@@ -117,10 +117,12 @@ export default function Lobby() {
         <section className="ready-band" aria-labelledby="ready-title">
           <header className="band-head">
             <h2 id="ready-title">Ready to make</h2>
-            <p className="muted">
-              {readyToMake.length} published accords use only materials in Jin's library.{" "}
-              <Link to="/formulary?ready=1">See them in the formulary</Link>
-            </p>
+            <ul className="notes">
+              <li>{readyToMake.length} accords, every material on the shelf</li>
+              <li>
+                <Link to="/formulary?ready=1">Open in the formulary</Link>
+              </li>
+            </ul>
           </header>
           <div className="card-grid">
             {readyToMake.map((f) => (

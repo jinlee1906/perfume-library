@@ -75,7 +75,7 @@ function Layout() {
         <div className="footer-columns">
           <p>
             Data imported {imported} from Jin's spreadsheet.
-            {anyFilledIn && " Values with a dashed underline were filled in by Claude. Check them before relying on them."}
+            {anyFilledIn && " Dashed underline = filled in by Claude; check before relying on it."}
           </p>
           <p>
             <Link to="/">See the film again</Link>
