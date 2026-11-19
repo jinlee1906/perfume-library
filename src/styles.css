@@ -1361,31 +1361,46 @@ button:disabled {
 }
 
 .house-rule {
-  padding: clamp(40px, 7vw, 96px) var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 16px var(--gutter);
+  align-items: start;
+  padding: clamp(32px, 5vw, 72px) var(--gutter);
   border-bottom: 1px solid var(--rule);
-  text-align: center;
 }
 
-.house-rule p {
-  margin: 0 auto 6px;
-  max-width: 58ch;
-  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
-}
-
-.house-rule .eyebrow {
-  margin-bottom: 14px;
-  font-style: normal;
-  font-family: var(--font-mono);
-}
-
-.house-rule .house-rule-big {
-  max-width: none;
-  margin-bottom: 20px;
-  font-family: var(--font-display);
+.house-rule h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 5.6rem);
   font-style: italic;
-  font-size: clamp(2.5rem, 7.6vw, 7rem);
   line-height: 1;
   letter-spacing: -0.02em;
+}
+
+.house-rule ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.house-rule li {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+}
+
+.house-rule li::before {
+  content: "—";
+  color: var(--accent);
+}
+
+@media (max-width: 800px) {
+  .house-rule {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .band-head {

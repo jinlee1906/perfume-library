@@ -73,15 +73,13 @@ export default function Lobby() {
       </div>
 
       <section className="house-rule" aria-labelledby="house-rule-title">
-        <h2 id="house-rule-title" className="eyebrow">
-          The house rule
-        </h2>
-        <p className="house-rule-big">Nothing here is invented.</p>
-        <p>
-          If a value isn't in Jin's spreadsheet, it shows as missing. A wrong CAS number or usage rate in perfumery can be
-          a safety issue.
-        </p>
-        <p>Published formulas and supplier notes link back to where they came from.</p>
+        <h2 id="house-rule-title">House rules</h2>
+        <ul>
+          <li>No invented data</li>
+          <li>Not in the spreadsheet → shown as missing</li>
+          <li>Wrong CAS or usage rate = safety risk</li>
+          <li>Formulas and supplier notes linked to their sources</li>
+        </ul>
       </section>
 
       <section className="scent-map" aria-labelledby="scent-map-title">
