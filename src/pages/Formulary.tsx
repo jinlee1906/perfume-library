@@ -59,9 +59,9 @@ export default function Formulary() {
             Published <em>formulas</em>
           </h1>
         </div>
-        <ul className="notes notes-lede">
-          <li>{publishedFormulas.length} formulas and accords</li>
-          <li>
+        <div className="intro-lines">
+          <p>{publishedFormulas.length} formulas and accords</p>
+          <p>
             From{" "}
             {formulary.sources.map((s, n) => (
               <span key={s.source}>
@@ -71,9 +71,9 @@ export default function Formulary() {
                 </a>
               </span>
             ))}
-          </li>
-          <li>Linked to Jin's library, with materials on hand counted</li>
-        </ul>
+          </p>
+          <p>Linked to Jin's library, with materials on hand counted</p>
+        </div>
       </header>
 
       <div className="controls">

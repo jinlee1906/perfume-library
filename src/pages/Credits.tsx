@@ -28,10 +28,10 @@ export default function Credits() {
             Shelf <em>photos</em>
           </h1>
         </div>
-        <ul className="notes notes-lede">
-          <li>From Wikimedia Commons, under open licences</li>
-          <li>Pictures of what each material smells like, not of the material</li>
-        </ul>
+        <div className="intro-lines">
+          <p>From Wikimedia Commons, under open licences</p>
+          <p>Pictures of what each material smells like, not of the material</p>
+        </div>
       </header>
       <table className="ingredient-table credits-table">
         <thead>
