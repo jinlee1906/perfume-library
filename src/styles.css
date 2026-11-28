@@ -2605,3 +2605,9 @@ button:disabled {
   content: "— ";
   color: var(--accent);
 }
+
+/* Plain lines beside a page title, no bullets. */
+.intro-lines p {
+  margin: 0;
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+}
