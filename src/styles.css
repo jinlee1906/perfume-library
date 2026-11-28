@@ -1360,47 +1360,9 @@ button:disabled {
   to { transform: translateX(-50%); }
 }
 
-.house-rule {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: 16px var(--gutter);
-  align-items: start;
-  padding: clamp(32px, 5vw, 72px) var(--gutter);
-  border-bottom: 1px solid var(--rule);
-}
-
-.house-rule h2 {
+.band-lines p {
   margin: 0;
-  font-size: clamp(2.5rem, 6vw, 5.6rem);
-  font-style: italic;
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.house-rule ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--rule);
-}
-
-.house-rule li {
-  display: flex;
-  gap: 14px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--rule);
-  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-}
-
-.house-rule li::before {
-  content: "—";
-  color: var(--accent);
-}
-
-@media (max-width: 800px) {
-  .house-rule {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  color: var(--muted);
 }
 
 .band-head {

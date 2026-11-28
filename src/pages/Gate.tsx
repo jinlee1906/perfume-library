@@ -6,8 +6,8 @@
 // the film for anyone else.
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
-import { flushSync } from "react-dom";
-import { Link, Navigate, useLocation, useNavigate } from "react-router";
+import { Link, Navigate, useLocation } from "react-router";
+import { useIris } from "../iris";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -20,7 +20,7 @@ function layout() {
 
 export default function Gate() {
   const { search } = useLocation();
-  const navigate = useNavigate();
+  const iris = useIris();
   const [paused, setPaused] = useState(reducedMotion.matches);
   const [grid, setGrid] = useState(layout);
   const pointerTile = useRef<HTMLDivElement>(null);
@@ -68,17 +68,8 @@ export default function Gate() {
     if (pointerTile.current) pointerTile.current.style.opacity = "0";
   };
 
-  // Going in: the old screen closes on the point that was clicked, like the iris of a silent film.
-  const enter = (event: MouseEvent) => {
-    if (!document.startViewTransition || reducedMotion.matches) return; // the link goes there as usual
-    event.preventDefault();
-    const root = document.documentElement;
-    root.style.setProperty("--iris-x", `${event.clientX || window.innerWidth / 2}px`);
-    root.style.setProperty("--iris-y", `${event.clientY || window.innerHeight / 2}px`);
-    root.classList.add("iris");
-    const transition = document.startViewTransition(() => flushSync(() => navigate("/lobby")));
-    transition.finished.finally(() => root.classList.remove("iris"));
-  };
+  // Going in: through the iris (iris.ts).
+  const enter = iris("/lobby");
 
   const style = {
     "--tile-w": `${grid.w}px`,

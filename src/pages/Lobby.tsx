@@ -10,6 +10,7 @@ import { ingredients, shelf } from "../data";
 import { familyCounts, scentGroups } from "../families";
 import { coverage, publishedFormulas } from "../formulary";
 import { useFormulas } from "../formulas";
+import { useIris } from "../iris";
 
 const readyToMake = publishedFormulas.filter((f) => {
   const c = coverage(f);
@@ -72,23 +73,13 @@ export default function Lobby() {
         </div>
       </div>
 
-      <section className="house-rule" aria-labelledby="house-rule-title">
-        <h2 id="house-rule-title">House rules</h2>
-        <ul>
-          <li>No invented data</li>
-          <li>Not in the spreadsheet → shown as missing</li>
-          <li>Wrong CAS or usage rate = safety risk</li>
-          <li>Formulas and supplier notes linked to their sources</li>
-        </ul>
-      </section>
-
       <section className="scent-map" aria-labelledby="scent-map-title">
         <header className="band-head">
-          <h2 id="scent-map-title">The library by scent</h2>
-          <ul className="notes">
-            <li>{ingredients.length} rows, by odor family</li>
-            <li>One color per scent group, used site-wide</li>
-          </ul>
+          <h2 id="scent-map-title">Scent families</h2>
+          <div className="band-lines">
+            <p>{ingredients.length} rows, by odor family</p>
+            <p>One color per scent group, used site-wide</p>
+          </div>
         </header>
         {scentGroups.map((group) => (
           <div className="scent-row" key={group.id} data-group={group.id}>
@@ -117,12 +108,12 @@ export default function Lobby() {
         <section className="ready-band" aria-labelledby="ready-title">
           <header className="band-head">
             <h2 id="ready-title">Ready to make</h2>
-            <ul className="notes">
-              <li>{readyToMake.length} accords, every material on the shelf</li>
-              <li>
+            <div className="band-lines">
+              <p>{readyToMake.length} accords, every material on the shelf</p>
+              <p>
                 <Link to="/formulary?ready=1">Open in the formulary</Link>
-              </li>
-            </ul>
+              </p>
+            </div>
           </header>
           <div className="card-grid">
             {readyToMake.map((f) => (
@@ -136,8 +127,9 @@ export default function Lobby() {
 }
 
 function Door({ to, number, title, film, alt, line }: { to: string; number: string; title: string; film: string; alt: string; line: string }) {
+  const iris = useIris();
   return (
-    <Link className="door" to={to}>
+    <Link className="door" to={to} onClick={iris(to)}>
       <FilmLoop name={film} alt={alt} className="door-film" />
       <span className="door-label">
         <span className="door-number">{number}</span>

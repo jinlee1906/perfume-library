@@ -13,6 +13,7 @@ import FormulaEditor from "./pages/FormulaEditor";
 import Formulary from "./pages/Formulary";
 import PublishedFormulaPage from "./pages/PublishedFormulaPage";
 import ThemeToggle from "./components/ThemeToggle";
+import { useIris } from "./iris";
 
 export default function App() {
   const { pathname } = useLocation();
@@ -39,6 +40,7 @@ export default function App() {
 }
 
 function Layout() {
+  const iris = useIris();
   const imported = new Date(data.importedAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
   return (
     <>
@@ -48,17 +50,17 @@ function Layout() {
       {/* Three ruled cells: links left, wordmark centred, light/dark switch right. */}
       <header className="site-header">
         <nav className="site-nav" aria-label="Main">
-          <NavLink to="/ingredients">
+          <NavLink to="/ingredients" onClick={iris("/ingredients")}>
             <span className="nav-number">01</span>Ingredients
           </NavLink>
-          <NavLink to="/formulary">
+          <NavLink to="/formulary" onClick={iris("/formulary")}>
             <span className="nav-number">02</span>Formulary
           </NavLink>
-          <NavLink to="/formulas">
+          <NavLink to="/formulas" onClick={iris("/formulas")}>
             <span className="nav-number">03</span>Jin's formulas
           </NavLink>
         </nav>
-        <Link to="/lobby" className="site-title">
+        <Link to="/lobby" className="site-title" onClick={iris("/lobby")}>
           <em>Jin's</em> Perfumery Library
         </Link>
         <div className="site-tools">
