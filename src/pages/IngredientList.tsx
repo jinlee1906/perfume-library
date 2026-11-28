@@ -1,5 +1,5 @@
 // The ingredient list (/ingredients): every row of the spreadsheet, searchable and filterable, as a
-// ledger (a table) or a shelf (a grid of seals). The search, filters, sort and view live in the URL
+// shelf (a grid of photos, the default) or a ledger (a table). The search, filters, sort and view live in the URL
 // (?q=...&category=...&family=...&sort=...&view=...), so the browser's back button returns you to
 // the same view.
 
@@ -10,6 +10,9 @@ import Seal from "../components/Seal";
 import { familyCounts, groupOf, scentGroups } from "../families";
 import { mainFamily } from "../pairings";
 import type { Ingredient } from "../types";
+import shelfPhotosRaw from "../data/shelf-photos.json";
+
+const shelfPhotos = shelfPhotosRaw as Record<string, { author: string; license: string }>;
 
 const NO_CATEGORY = "__none__";
 
@@ -53,7 +56,7 @@ export default function IngredientList() {
   const category = params.get("category") ?? "";
   const family = params.get("family") ?? "";
   const sort = params.get("sort") ?? "name";
-  const view = params.get("view") === "shelf" ? "shelf" : "ledger";
+  const view = params.get("view") === "ledger" ? "ledger" : "shelf";
 
   // Update one URL parameter, leaving the others alone.
   function setParam(key: string, value: string) {
@@ -139,11 +142,11 @@ export default function IngredientList() {
         <div className="control control-view" role="group" aria-label="View">
           <span>View</span>
           <div className="view-switch">
-            <button type="button" aria-pressed={view === "ledger"} onClick={() => setParam("view", "")}>
-              Ledger
-            </button>
-            <button type="button" aria-pressed={view === "shelf"} onClick={() => setParam("view", "shelf")}>
+            <button type="button" aria-pressed={view === "shelf"} onClick={() => setParam("view", "")}>
               Shelf
+            </button>
+            <button type="button" aria-pressed={view === "ledger"} onClick={() => setParam("view", "ledger")}>
+              Ledger
             </button>
           </div>
         </div>
@@ -205,9 +208,12 @@ export default function IngredientList() {
           {shown.map((i) => (
             <li key={i.id} data-group={groupOf(i.odorFamily)?.id}>
               <Link to={`/ingredient/${i.id}`} state={{ fromSearch: location.search }} className="shelf-item">
-                <Seal odorFamily={i.odorFamily} seed={i.id} />
+                <ShelfPhoto ingredient={i} />
                 <span className="shelf-name">{i.name}</span>
-                <span className="shelf-family">{i.odorFamily ?? <Missing />}</span>
+                <span className="shelf-family">
+                  <span className="swatch" aria-hidden="true" />
+                  {i.odorFamily ?? <Missing />}
+                </span>
                 <span className="shelf-facts">
                   <span className="mono">
                     <CasCell ingredient={i} />
@@ -224,6 +230,23 @@ export default function IngredientList() {
       )}
       {shown.length === 0 && <p className="empty">No ingredients match. Try a different search, category or family.</p>}
     </>
+  );
+}
+
+/** A photo of what the ingredient smells like (see scripts/shelf), or its family's seal if there's none. */
+function ShelfPhoto({ ingredient: i }: { ingredient: Ingredient }) {
+  const photo = shelfPhotos[i.id];
+  if (!photo) return <Seal odorFamily={i.odorFamily} seed={i.id} />;
+  return (
+    <span className="shelf-photo">
+      <img
+        src={`${import.meta.env.BASE_URL}shelf/${i.id}.jpg`}
+        alt=""
+        title={`Photo: ${photo.author}, ${photo.license}, Wikimedia Commons`}
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
   );
 }
 

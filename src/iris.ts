@@ -21,6 +21,8 @@ export function useIris() {
     root.style.setProperty("--iris-y", `${event.clientY || window.innerHeight / 2}px`);
     root.classList.add("iris");
     const transition = document.startViewTransition(() => flushSync(() => navigate(to)));
-    transition.finished.finally(() => root.classList.remove("iris"));
+    // If the browser skips or times out the animation, the page still changes; nothing to report.
+    transition.ready.catch(() => {});
+    transition.finished.catch(() => {}).finally(() => root.classList.remove("iris"));
   };
 }

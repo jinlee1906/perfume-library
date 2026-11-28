@@ -12,6 +12,7 @@ import FormulaList from "./pages/FormulaList";
 import FormulaEditor from "./pages/FormulaEditor";
 import Formulary from "./pages/Formulary";
 import PublishedFormulaPage from "./pages/PublishedFormulaPage";
+import Credits from "./pages/Credits";
 import ThemeToggle from "./components/ThemeToggle";
 import { useIris } from "./iris";
 
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="/formulary/:id" element={<PublishedFormulaPage />} />
         <Route path="/formulas" element={<FormulaList />} />
         <Route path="/formulas/:id" element={<FormulaEditor />} />
+        <Route path="/credits" element={<Credits />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
@@ -80,7 +82,7 @@ function Layout() {
             {anyFilledIn && " Dashed underline = filled in by Claude; check before relying on it."}
           </p>
           <p>
-            <Link to="/">See the film again</Link>
+            <Link to="/">See the film again</Link> · <Link to="/credits">Photo credits</Link>
           </p>
         </div>
         <p className="footer-mark" aria-hidden="true">

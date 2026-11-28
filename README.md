@@ -226,6 +226,17 @@ python3 scripts/film/assemble.py seals
 
 Anyone whose system asks for reduced motion gets the still frames instead.
 
+## Shelf photos
+
+The Shelf view (the ingredient list's default) shows a photo of what each material smells like, the way
+Fraterworks pictures its products: bergamot fruit for bergamot oil, coffee beans for coffee. They're openly licensed
+photos from Wikimedia Commons, credited on the site's Photo credits page (`/credits`).
+
+- `scripts/shelf/subjects.json`: the subject for each odor family, or a particular Commons file for one ingredient
+- `node scripts/shelf/fetch-photos.mjs`: finds photos for rows that don't have one (`--redo id,id` to pick again)
+- `python3 scripts/shelf/shrink.py`: crops them to the card shape and makes them small
+- `src/data/shelf-photos.json`: who took each photo, and its licence
+
 ## The hosted site
 
 The site is published on GitHub Pages at **https://jinlee1906.github.io/perfume-library/**, from the
