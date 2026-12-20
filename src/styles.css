@@ -2387,6 +2387,27 @@ button:disabled {
   color: var(--bad);
 }
 
+/* Formulas page: Export / Import buttons, the import preview and the message after either. */
+.backup-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.backup-panel {
+  display: grid;
+  gap: 12px;
+  padding: 16px var(--gutter);
+  background: var(--note-bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.backup-message {
+  margin: 0;
+  padding: 12px var(--gutter);
+  border-bottom: 1px solid var(--rule);
+}
+
 @media (max-width: 640px) {
   .formula-table,
   .formula-table tbody,

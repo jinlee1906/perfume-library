@@ -5,6 +5,7 @@
 //   saved there stay in that browser on that device.
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { applyImport, type ImportPlan } from "./formulaBackup";
 import type { Formula } from "./types";
 
 type SaveStatus = "loading" | "saved" | "saving" | "error";
@@ -15,6 +16,7 @@ interface FormulasContextValue {
   error: string | null;
   saveFormula: (formula: Formula) => void; // add or replace
   deleteFormula: (id: string) => void;
+  importFormulas: (plan: ImportPlan) => void; // adds and updates from a backup file, all in one save
 }
 
 const FormulasContext = createContext<FormulasContextValue | null>(null);
@@ -115,8 +117,19 @@ export function FormulasProvider({ children }: { children: ReactNode }) {
     [scheduleSave],
   );
 
+  const importFormulas = useCallback(
+    (plan: ImportPlan) => {
+      setFormulas((current) => {
+        const next = applyImport(current, plan);
+        scheduleSave(next);
+        return next;
+      });
+    },
+    [scheduleSave],
+  );
+
   return (
-    <FormulasContext.Provider value={{ formulas, status, error, saveFormula, deleteFormula }}>
+    <FormulasContext.Provider value={{ formulas, status, error, saveFormula, deleteFormula, importFormulas }}>
       {children}
     </FormulasContext.Provider>
   );

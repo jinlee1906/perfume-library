@@ -49,6 +49,7 @@ Tips:
 | `src/formulary.ts` | Helpers for the formulary pages and the ingredient page sections |
 | `src/pairings.ts` | Pairing suggestions: learned from formulas first, odor-family rules as a fallback |
 | `formulas-api.ts` | The small dev-server API that saves formulas |
+| `src/formulaBackup.ts` | Export and Import of Jin's formulas as a dated backup file |
 | `src/styles.css` | All styling. The colours and fonts are at the top. Each colour is `light-dark(light mode, dark mode)`: warm white/hot pink and black/gold. Headings use Bodoni Moda, reading text Jost, numbers and labels DM Mono |
 | `src/families.ts` | The 22 odor families, folded into the 8 scent groups that carry colour |
 | `scripts/film/`, `public/` | The shaders that draw the films and seals, and the finished files (see **The look**) |
@@ -91,6 +92,16 @@ Open **Formulas** in the top bar, then **New formula** (or **Start a formula wit
 
 Formulas save automatically to `data/formulas.json` (the previous version is kept in `data/formulas.backup.json`).
 Saving only works while the site is running with `npm run dev`.
+
+### Backing up formulas
+
+On **Jin's formulas**, **Export all** downloads every formula as one file named for the day, such as
+`formulas-2026-12-20.json`. Keep it somewhere outside this computer, like Google Drive.
+
+**Import a backup** reads such a file (or a copy of `data/formulas.json`) and first shows what it would change.
+It only adds: a formula is taken when it's new here, or when the file's copy was edited more recently. Nothing is
+deleted, so importing the same file twice changes nothing. Use it to move formulas between the hosted site and
+this Mac, or between devices.
 
 ## Formulary (published formulas)
 
