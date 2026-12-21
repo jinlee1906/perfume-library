@@ -1,19 +1,67 @@
-// Formulas page (/formulas): every saved formula, and a button to start a new one.
+// Formulas page (/formulas): every saved formula, a button to start a new one, and the backup
+// buttons: Export downloads every formula as a dated file, Import adds formulas back from one.
 
+import { useRef, useState, type ChangeEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import { formatMoney } from "../data";
 import { formatPercent, formulaStats } from "../formulaMath";
 import { newFormula, useFormulas } from "../formulas";
 import SaveStatus from "../components/SaveStatus";
+import { downloadBackup, parseBackup, planImport, type ImportPlan } from "../formulaBackup";
+
+const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 export default function FormulaList() {
-  const { formulas, status, saveFormula } = useFormulas();
+  const { formulas, status, saveFormula, importFormulas } = useFormulas();
   const navigate = useNavigate();
+  const fileInput = useRef<HTMLInputElement>(null);
+  // An import waiting for "Import" to be pressed, and the message after an export or import.
+  const [pending, setPending] = useState<{ fileName: string; plan: ImportPlan } | null>(null);
+  const [message, setMessage] = useState<{ tone: "ok" | "bad"; text: string } | null>(null);
+  const ready = status !== "loading" && status !== "error";
 
   const create = () => {
     const formula = newFormula();
     saveFormula(formula);
     navigate(`/formulas/${formula.id}`);
+  };
+
+  const exportAll = () => {
+    downloadBackup(formulas);
+    setPending(null);
+    setMessage({ tone: "ok", text: `Downloaded a backup of ${count(formulas.length, "formula")}. Keep it somewhere safe, like your Drive.` });
+  };
+
+  const pickFile = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = ""; // so the same file can be picked again
+    if (!file) return;
+    setPending(null);
+    try {
+      const plan = planImport(formulas, parseBackup(await file.text()));
+      if (plan.added.length + plan.updated.length === 0) {
+        setMessage({
+          tone: "ok",
+          text: `Nothing to import: ${file.name} has no formulas that are new or newer than the ones here.`,
+        });
+      } else {
+        setMessage(null);
+        setPending({ fileName: file.name, plan });
+      }
+    } catch (e) {
+      setMessage({ tone: "bad", text: (e as Error).message });
+    }
+  };
+
+  const confirmImport = () => {
+    if (!pending) return;
+    const { added, updated } = pending.plan;
+    importFormulas(pending.plan);
+    setPending(null);
+    setMessage({
+      tone: "ok",
+      text: `Imported ${count(added.length + updated.length, "formula")}: ${added.length} new, ${updated.length} updated.`,
+    });
   };
 
   // Most recently edited first.
@@ -34,8 +82,49 @@ export default function FormulaList() {
             + New formula
           </button>
           <p><SaveStatus /></p>
+          <div className="backup-buttons">
+            <button type="button" className="button-small" onClick={exportAll} disabled={!ready || formulas.length === 0}>
+              Export all
+            </button>
+            <button type="button" className="button-small" onClick={() => fileInput.current?.click()} disabled={!ready}>
+              Import a backup
+            </button>
+            <input
+              ref={fileInput}
+              type="file"
+              accept=".json,application/json"
+              className="visually-hidden"
+              tabIndex={-1}
+              aria-hidden="true"
+              onChange={pickFile}
+            />
+          </div>
         </div>
       </header>
+
+      {pending && (
+        <section className="callout callout-note backup-panel" aria-label="Import a backup">
+          <p>
+            <strong>{pending.fileName}</strong> has {count(pending.plan.added.length, "new formula")}
+            {pending.plan.updated.length > 0 && <>, {pending.plan.updated.length} edited more recently than the copy here</>}
+            {pending.plan.unchanged > 0 && <>, and {pending.plan.unchanged} you already have</>}. Importing adds the new
+            ones and replaces older copies. It deletes nothing.
+          </p>
+          <div className="backup-buttons">
+            <button type="button" className="button-primary button-small" onClick={confirmImport}>
+              Import {count(pending.plan.added.length + pending.plan.updated.length, "formula")}
+            </button>
+            <button type="button" className="button-small" onClick={() => setPending(null)}>
+              Cancel
+            </button>
+          </div>
+        </section>
+      )}
+      {message && (
+        <p className={`backup-message ${message.tone}`} role={message.tone === "bad" ? "alert" : "status"}>
+          {message.text}
+        </p>
+      )}
 
       {sorted.length === 0 ? (
         status !== "loading" && <p className="empty page">No formulas yet. Start one with “New formula”.</p>
